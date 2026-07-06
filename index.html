@@ -1,0 +1,538 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#070D1F">
+<title>CINE PHRASE - 映画のセリフで学ぶ英会話</title>
+<link rel="manifest" href="./manifest.json">
+<link rel="icon" href="./icon-192.png">
+<link rel="apple-touch-icon" href="./icon-192.png">
+<style>
+:root{
+  --bg0:#070D1F; --bg1:#0B1430; --panel:rgba(16,26,56,.85); --panelS:#101A38;
+  --line:#213258; --lineS:#1A2A4E;
+  --gold:#C9A24B; --goldHi:#E8C874; --goldLo:#9C7A2E;
+  --text:#E9ECF5; --dim:#8C9AC2; --sub:#F3E3AE; --ok:#7CD08F; --ng:#F1707B;
+  --serif:Georgia,'Times New Roman','Hiragino Mincho ProN',serif;
+  --sans:'Hiragino Sans','Noto Sans JP',system-ui,sans-serif;
+}
+*{box-sizing:border-box} html,body{margin:0;padding:0}
+body{min-height:100vh;background:linear-gradient(180deg,var(--bg1) 0%,var(--bg0) 40%,#050A18 100%);color:var(--text);font-family:var(--sans)}
+.wrap{max-width:440px;margin:0 auto;padding:calc(20px + env(safe-area-inset-top)) 16px 104px}
+header{text-align:center;margin-bottom:20px}
+.rule{display:flex;align-items:center;gap:8px}
+.rule i{flex:1;height:1px;background:linear-gradient(90deg,transparent,var(--gold))}
+.rule i:last-child{background:linear-gradient(90deg,var(--gold),transparent)}
+.rule b{width:5px;height:5px;transform:rotate(45deg);background:var(--gold)}
+h1{margin:10px 0 4px;font-family:var(--serif);font-weight:700;font-size:26px;letter-spacing:8px;color:var(--goldHi);text-shadow:0 2px 14px rgba(201,162,75,.35)}
+.tagline{margin:0 0 10px;color:var(--dim);font-size:12px;letter-spacing:3px}
+.col{display:flex;flex-direction:column;gap:14px}
+.row{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+.chip{padding:8px 14px;border-radius:999px;border:1px solid var(--line);background:rgba(16,26,56,.6);color:var(--dim);font-size:13px;font-weight:700;font-family:var(--sans);cursor:pointer}
+.chip.on{border-color:var(--gold);background:rgba(201,162,75,.14);color:var(--goldHi)}
+.btn{width:100%;padding:13px 18px;border-radius:8px;border:1px solid var(--line);background:rgba(59,91,165,.12);color:var(--text);font-weight:700;font-size:15px;font-family:var(--sans);letter-spacing:.5px;cursor:pointer}
+.btn.gold{border-color:var(--goldLo);background:linear-gradient(180deg,var(--goldHi) 0%,var(--gold) 55%,var(--goldLo) 100%);color:#1A1405;box-shadow:0 2px 10px rgba(201,162,75,.25),inset 0 1px 0 rgba(255,255,255,.35)}
+.btn.sm{width:auto;padding:9px 14px;font-size:13px}
+.frame{border:1px solid var(--gold);border-radius:10px;overflow:hidden;background:#02040C;box-shadow:0 0 0 4px var(--bg0),0 0 0 5px var(--line),0 10px 30px rgba(0,0,0,.5)}
+.bar{height:16px;background:#000}
+.idle{min-height:150px;background:radial-gradient(ellipse at 50% 15%,#0E1B3F 0%,#02040C 75%);display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:12px;padding:18px 14px 14px}
+.subtitle{color:var(--sub);font-family:Verdana,Tahoma,sans-serif;font-size:19px;line-height:1.55;text-align:center;text-shadow:0 2px 5px rgba(0,0,0,.95);margin:0}
+.playbtn{display:flex;align-items:center;gap:8px;background:linear-gradient(180deg,var(--goldHi),var(--gold) 55%,var(--goldLo));color:#1A1405;border:1px solid var(--goldLo);border-radius:999px;padding:9px 18px;font-weight:800;font-size:13px;font-family:var(--sans);cursor:pointer;box-shadow:0 2px 12px rgba(201,162,75,.35)}
+.pplink{color:var(--goldHi);font-size:12px;font-family:var(--sans);text-decoration:underline}
+.player{display:none;background:#04070F;padding:8px 8px 0}
+.player .status{color:var(--dim);font-size:13px;text-align:center;margin:18px 0}
+.credit{color:var(--dim);font-size:10px;text-align:center;margin:6px 0 0}
+.pfoot{display:flex;justify-content:space-between;align-items:center;padding:8px 4px}
+.xbtn{background:transparent;border:1px solid var(--line);color:var(--dim);border-radius:6px;padding:4px 10px;font-size:12px;cursor:pointer}
+.card{background:var(--panel);border:1px solid var(--lineS);border-radius:10px;padding:15px}
+.slabel{color:var(--gold);font-size:11px;margin:0 0 8px;letter-spacing:3px;font-family:var(--serif)}
+.jpbtn{background:var(--panel);border:1px solid var(--lineS);border-radius:8px;padding:13px 14px;color:var(--dim);font-size:15px;font-family:var(--sans);cursor:pointer;text-align:center;width:100%}
+.jpbtn.show{color:var(--text)}
+.nav-row{display:flex;align-items:center;justify-content:space-between}
+.counter{color:var(--gold);font-size:13px;font-family:var(--serif);letter-spacing:2px}
+.note{color:var(--dim);font-size:12px;text-align:center;margin:0}
+.blank{background:transparent;border:none;border-bottom:2px solid var(--gold);color:var(--sub);font-family:Verdana,sans-serif;font-size:18px;text-align:center;outline:none}
+.blank.ok{border-bottom-color:var(--ok);color:var(--ok)}
+.blank.ng{border-bottom-color:var(--ng);color:var(--ng)}
+.subword{color:var(--sub);font-family:Verdana,sans-serif;font-size:18px;text-shadow:0 2px 5px rgba(0,0,0,.95)}
+.fullinput{background:var(--panelS);border:1px solid var(--line);border-radius:8px;padding:13px 14px;color:var(--text);font-size:16px;font-family:var(--sans);outline:none;width:100%}
+.judge{border-radius:8px;padding:12px 14px;border:1px solid var(--ok);background:rgba(124,208,143,.07)}
+.judge.bad{border-color:var(--ng);background:rgba(241,112,123,.07)}
+.judge .head{margin:0;font-weight:800;font-size:15px}
+.judge .ans{margin:6px 0 0;color:var(--text);font-size:15px}
+.judge .tip{color:var(--dim);font-size:12px;display:block;margin-top:4px}
+.score-big{border:1px solid var(--gold);border-radius:10px;padding:26px 14px;background:radial-gradient(ellipse at 50% 15%,#0E1B3F 0%,#02040C 75%);text-align:center}
+.score-big .num{margin:0;color:var(--goldHi);font-family:var(--serif);font-size:34px;letter-spacing:3px}
+.score-big .lbl{margin:6px 0 0;color:var(--sub);font-size:13px}
+nav.tabs{position:fixed;bottom:0;left:0;right:0;background:rgba(7,13,31,.97);border-top:1px solid var(--line);box-shadow:0 -8px 24px rgba(0,0,0,.5);display:flex;justify-content:center;gap:10px;padding:10px 16px calc(12px + env(safe-area-inset-bottom))}
+nav.tabs button{flex:1;max-width:200px;padding:12px 0;border-radius:8px;border:1px solid var(--lineS);background:transparent;color:var(--dim);font-weight:800;font-size:14px;font-family:var(--sans);cursor:pointer}
+nav.tabs button.on{border-color:var(--goldLo);background:linear-gradient(180deg,var(--goldHi),var(--gold) 55%,var(--goldLo));color:#1A1405;box-shadow:0 2px 10px rgba(201,162,75,.3)}
+.quiz-head{display:flex;justify-content:space-between;color:var(--dim);font-size:13px}
+.quiz-head .r{color:var(--gold)}
+.blankline{margin:0;text-align:center;line-height:2.3}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="rule"><i></i><b></b><i></i></div>
+    <h1>CINE PHRASE</h1>
+    <p class="tagline">映画のセリフで学ぶ英会話</p>
+    <div class="rule"><i></i><b></b><i></i></div>
+  </header>
+  <main id="main"></main>
+</div>
+<nav class="tabs">
+  <button id="tab-learn" class="on">🎬 フレーズ学習</button>
+  <button id="tab-test">✒️ 日→英テスト</button>
+</nav>
+
+<script>
+const PHRASES = [
+  { cat: "daily", fq: 3, en: "I'm on my way.", jp: "今、向かってる。", b1: [3], b2: [1, 3] },
+  { cat: "daily", fq: 3, en: "What's going on?", jp: "何が起きてるの？", b1: [1], b2: [1, 2] },
+  { cat: "daily", fq: 3, en: "Don't worry about it.", jp: "気にしないで。", b1: [1], b2: [1, 2] },
+  { cat: "daily", fq: 3, en: "I'll be right back.", jp: "すぐ戻るよ。", b1: [3], b2: [2, 3] },
+  { cat: "daily", fq: 3, en: "That's a good idea.", jp: "それはいい考えだね。", b1: [3], b2: [2, 3] },
+  { cat: "daily", fq: 3, en: "I need your help.", jp: "助けが必要なんだ。", b1: [1], b2: [1, 3] },
+  { cat: "daily", fq: 3, en: "Let me help you.", jp: "手伝わせて。", b1: [2], b2: [0, 2] },
+  { cat: "daily", fq: 3, en: "It's not your fault.", jp: "君のせいじゃないよ。", b1: [3], b2: [1, 3] },
+  { cat: "daily", fq: 3, en: "How's it going?", jp: "調子どう？", b1: [2], b2: [1, 2] },
+  { cat: "daily", fq: 3, en: "What do you mean?", jp: "どういう意味？", b1: [3], b2: [1, 3] },
+  { cat: "daily", fq: 3, en: "Are you okay?", jp: "大丈夫？", b1: [2], b2: [1, 2] },
+  { cat: "daily", fq: 3, en: "I don't know.", jp: "わからない。", b1: [2], b2: [1, 2] },
+  { cat: "daily", fq: 3, en: "That makes sense.", jp: "なるほどね。", b1: [2], b2: [1, 2] },
+  { cat: "daily", fq: 3, en: "It's up to you.", jp: "君次第だよ。", b1: [1], b2: [1, 2] },
+  { cat: "daily", fq: 3, en: "Take your time.", jp: "ゆっくりでいいよ。", b1: [2], b2: [0, 2] },
+  { cat: "daily", fq: 3, en: "I'm just kidding.", jp: "冗談だよ。", b1: [2], b2: [1, 2] },
+  { cat: "daily", fq: 3, en: "What are you doing?", jp: "何してるの？", b1: [3], b2: [1, 3] },
+  { cat: "daily", fq: 3, en: "Sounds good.", jp: "いいね、そうしよう。", b1: [0], b2: [0, 1] },
+  { cat: "daily", fq: 3, en: "I have no idea.", jp: "全然わからない。", b1: [3], b2: [2, 3] },
+  { cat: "daily", fq: 3, en: "Never mind.", jp: "なんでもない、気にしないで。", b1: [1], b2: [0, 1] },
+  { cat: "daily", fq: 3, en: "It's a long story.", jp: "話せば長くなるんだ。", b1: [3], b2: [2, 3] },
+  { cat: "daily", fq: 3, en: "What's the matter?", jp: "どうしたの？", b1: [2], b2: [1, 2] },
+  { cat: "daily", fq: 3, en: "I can't wait.", jp: "楽しみだなあ。", b1: [2], b2: [1, 2] },
+  { cat: "daily", fq: 3, en: "Let me know.", jp: "決まったら知らせてね。", b1: [2], b2: [0, 2] },
+  { cat: "daily", fq: 3, en: "Come on.", jp: "おいおい、頼むよ。", b1: [1], b2: [0, 1] },
+  { cat: "daily", fq: 3, en: "Are you serious?", jp: "本気で言ってる？", b1: [2], b2: [1, 2] },
+  { cat: "daily", fq: 3, en: "It doesn't matter.", jp: "どっちでもいいよ。", b1: [2], b2: [1, 2] },
+  { cat: "daily", fq: 3, en: "I'm so sorry.", jp: "本当にごめん。", b1: [2], b2: [1, 2] },
+  { cat: "daily", fq: 3, en: "Good for you.", jp: "よかったね。", b1: [1], b2: [0, 1] },
+  { cat: "daily", fq: 3, en: "Here you go.", jp: "はい、どうぞ。", b1: [2], b2: [0, 2] },
+  { cat: "daily", fq: 2, en: "I didn't mean it.", jp: "そんなつもりじゃなかった。", b1: [2], b2: [1, 2] },
+  { cat: "daily", fq: 2, en: "You have to trust me.", jp: "俺を信じてくれ。", b1: [3], b2: [1, 3] },
+  { cat: "daily", fq: 2, en: "Can I ask you a favor?", jp: "ひとつお願いしてもいい？", b1: [5], b2: [2, 5] },
+  { cat: "daily", fq: 2, en: "I was about to call you.", jp: "ちょうど電話するところだった。", b1: [2], b2: [1, 2, 3] },
+  { cat: "daily", fq: 2, en: "You'd better hurry.", jp: "急いだほうがいいよ。", b1: [1], b2: [0, 1] },
+  { cat: "daily", fq: 2, en: "It's better than nothing.", jp: "何もないよりはましだ。", b1: [1], b2: [1, 2] },
+  { cat: "daily", fq: 2, en: "I couldn't sleep last night.", jp: "昨日の夜は眠れなかった。", b1: [1], b2: [1, 2] },
+  { cat: "daily", fq: 2, en: "You have no idea what you're doing.", jp: "自分が何をしてるのか分かってないんだ。", b1: [4], b2: [2, 3, 4] },
+  { cat: "daily", fq: 2, en: "It's worth a try.", jp: "試す価値はあるよ。", b1: [1], b2: [1, 3] },
+  { cat: "daily", fq: 2, en: "I'm counting on you.", jp: "頼りにしてるよ。", b1: [1], b2: [1, 2] },
+  { cat: "daily", fq: 2, en: "Don't get me wrong.", jp: "誤解しないでね。", b1: [3], b2: [1, 3] },
+  { cat: "daily", fq: 2, en: "It slipped my mind.", jp: "うっかり忘れてた。", b1: [1], b2: [1, 3] },
+  { cat: "daily", fq: 2, en: "Let's call it a day.", jp: "今日はここまでにしよう。", b1: [4], b2: [1, 4] },
+  { cat: "daily", fq: 2, en: "I'm in the middle of something.", jp: "今ちょっと手が離せないんだ。", b1: [3], b2: [3, 5] },
+  { cat: "daily", fq: 2, en: "You can say that again.", jp: "本当にその通りだね。", b1: [4], b2: [2, 4] },
+  { cat: "daily", fq: 2, en: "It's on the tip of my tongue.", jp: "喉まで出かかってるんだけど。", b1: [3], b2: [3, 6] },
+  { cat: "daily", fq: 2, en: "I'll think about it.", jp: "考えておくよ。", b1: [1], b2: [1, 2] },
+  { cat: "daily", fq: 2, en: "Don't be so hard on yourself.", jp: "そんなに自分を責めないで。", b1: [3], b2: [3, 5] },
+  { cat: "daily", fq: 2, en: "It could be worse.", jp: "まだマシな方だよ。", b1: [3], b2: [1, 3] },
+  { cat: "daily", fq: 2, en: "I didn't see that coming.", jp: "それは予想外だったな。", b1: [4], b2: [2, 4] },
+  { cat: "daily", fq: 2, en: "What's the catch?", jp: "何か裏があるんでしょ？", b1: [2], b2: [1, 2] },
+  { cat: "daily", fq: 2, en: "I owe you one.", jp: "ひとつ借りができたね。", b1: [1], b2: [1, 3] },
+  { cat: "daily", fq: 2, en: "That's easier said than done.", jp: "言うほど簡単じゃないよ。", b1: [2], b2: [1, 2] },
+  { cat: "daily", fq: 2, en: "I'm broke.", jp: "金欠なんだ。", b1: [1], b2: [0, 1] },
+  { cat: "daily", fq: 2, en: "Long time no see.", jp: "久しぶりだね。", b1: [3], b2: [2, 3] },
+  { cat: "daily", fq: 2, en: "It's up in the air.", jp: "まだ未定なんだ。", b1: [4], b2: [1, 4] },
+  { cat: "daily", fq: 2, en: "Let's grab a bite.", jp: "軽く食べに行こう。", b1: [3], b2: [1, 3] },
+  { cat: "daily", fq: 2, en: "I feel you.", jp: "その気持ち、わかるよ。", b1: [1], b2: [1, 2] },
+  { cat: "daily", fq: 2, en: "That rings a bell.", jp: "なんか聞き覚えがあるな。", b1: [3], b2: [1, 3] },
+  { cat: "daily", fq: 2, en: "My bad.", jp: "ごめん、私のミス。", b1: [1], b2: [0, 1] },
+  { cat: "daily", fq: 1, en: "If I were you, I wouldn't do that.", jp: "私があなたなら、そんなことはしないよ。", b1: [2], b2: [2, 5] },
+  { cat: "daily", fq: 1, en: "I should have known better.", jp: "もっとよく考えるべきだった。", b1: [3], b2: [1, 2, 3] },
+  { cat: "daily", fq: 1, en: "I've never seen anything like it.", jp: "あんなものは見たことがない。", b1: [2], b2: [1, 2] },
+  { cat: "daily", fq: 1, en: "It's not what it looks like.", jp: "これは見た目とは違うんだ。", b1: [2], b2: [2, 5] },
+  { cat: "daily", fq: 1, en: "I wish I could stay longer.", jp: "もっと長くいられたらいいのに。", b1: [3], b2: [1, 3] },
+  { cat: "daily", fq: 1, en: "Whatever happens, stay with me.", jp: "何が起きても、そばにいて。", b1: [0], b2: [0, 2] },
+  { cat: "daily", fq: 1, en: "It's not as bad as it looks.", jp: "見た目ほど悪くないよ。", b1: [3], b2: [2, 4] },
+  { cat: "daily", fq: 1, en: "That's exactly what I was looking for.", jp: "それこそ探してたものだよ。", b1: [2], b2: [2, 6] },
+  { cat: "daily", fq: 1, en: "Speak of the devil.", jp: "噂をすれば。", b1: [3], b2: [0, 3] },
+  { cat: "daily", fq: 1, en: "It's a piece of cake.", jp: "そんなの朝飯前だよ。", b1: [4], b2: [2, 4] },
+  { cat: "daily", fq: 1, en: "Break a leg.", jp: "頑張ってね、成功を祈るよ。", b1: [2], b2: [0, 2] },
+  { cat: "daily", fq: 1, en: "Don't beat around the bush.", jp: "遠回しに言わないで。", b1: [4], b2: [1, 4] },
+  { cat: "daily", fq: 1, en: "Once in a blue moon.", jp: "ごくたまにだけどね。", b1: [4], b2: [3, 4] },
+  { cat: "daily", fq: 1, en: "Better late than never.", jp: "遅くてもやらないよりましだよ。", b1: [3], b2: [1, 3] },
+  { cat: "daily", fq: 1, en: "It's raining cats and dogs.", jp: "外は土砂降りだよ。", b1: [2], b2: [2, 4] },
+  { cat: "daily", fq: 1, en: "The ball is in your court.", jp: "次は君の番だよ。", b1: [5], b2: [1, 5] },
+  { cat: "daily", fq: 1, en: "I'm all ears.", jp: "じっくり聞かせてもらうよ。", b1: [2], b2: [1, 2] },
+  { cat: "daily", fq: 1, en: "Let's play it by ear.", jp: "成り行きに任せよう。", b1: [4], b2: [1, 4] },
+  { cat: "daily", fq: 1, en: "He's pulling your leg.", jp: "彼は君をからかってるんだよ。", b1: [3], b2: [1, 3] },
+  { cat: "daily", fq: 1, en: "That's the last straw.", jp: "もう我慢の限界だ。", b1: [3], b2: [2, 3] },
+  { cat: "daily", fq: 1, en: "It costs an arm and a leg.", jp: "それ、ものすごく高いんだよ。", b1: [3], b2: [3, 6] },
+  { cat: "daily", fq: 1, en: "I'm feeling under the weather.", jp: "ちょっと体調が悪いんだ。", b1: [4], b2: [2, 4] },
+  { cat: "daily", fq: 1, en: "Don't cry over spilled milk.", jp: "済んだことを嘆いても仕方ないよ。", b1: [4], b2: [3, 4] },
+  { cat: "daily", fq: 1, en: "We're on the same page.", jp: "認識は一致してるね。", b1: [4], b2: [3, 4] },
+  { cat: "daily", fq: 1, en: "It's now or never.", jp: "やるなら今しかないよ。", b1: [3], b2: [1, 3] },
+  { cat: "daily", fq: 1, en: "Actions speak louder than words.", jp: "行動は言葉より雄弁だ。", b1: [2], b2: [2, 4] },
+  { cat: "daily", fq: 1, en: "When pigs fly.", jp: "そんなの絶対ありえないね。", b1: [2], b2: [1, 2] },
+  { cat: "daily", fq: 1, en: "It takes two to tango.", jp: "どっちにも責任があるんだよ。", b1: [4], b2: [2, 4] },
+  { cat: "daily", fq: 1, en: "The early bird catches the worm.", jp: "早起きは三文の徳だよ。", b1: [5], b2: [2, 5] },
+  { cat: "daily", fq: 1, en: "Every cloud has a silver lining.", jp: "どんな困難にも良い面はあるよ。", b1: [5], b2: [4, 5] },
+  { cat: "biz", fq: 3, en: "Let me get back to you.", jp: "確認して折り返します。", b1: [3], b2: [2, 3] },
+  { cat: "biz", fq: 3, en: "Could you send me the file?", jp: "ファイルを送っていただけますか？", b1: [2], b2: [0, 2] },
+  { cat: "biz", fq: 3, en: "I'll check and let you know.", jp: "確認してお知らせします。", b1: [1], b2: [1, 5] },
+  { cat: "biz", fq: 3, en: "Does that work for you?", jp: "そのご都合でよろしいですか？", b1: [2], b2: [0, 2] },
+  { cat: "biz", fq: 3, en: "Thank you for your time.", jp: "お時間ありがとうございました。", b1: [4], b2: [2, 4] },
+  { cat: "biz", fq: 3, en: "Sorry, I'm running late.", jp: "すみません、少し遅れます。", b1: [2], b2: [2, 3] },
+  { cat: "biz", fq: 3, en: "Can we set up a meeting?", jp: "打ち合わせを設定できますか？", b1: [2], b2: [2, 3] },
+  { cat: "biz", fq: 3, en: "I'll send it right away.", jp: "すぐにお送りします。", b1: [1], b2: [3, 4] },
+  { cat: "biz", fq: 3, en: "Could you hold on a second?", jp: "少々お待ちいただけますか？", b1: [2], b2: [2, 5] },
+  { cat: "biz", fq: 3, en: "Let's schedule a call.", jp: "電話会議を設定しましょう。", b1: [1], b2: [1, 3] },
+  { cat: "biz", fq: 3, en: "Please find the attached file.", jp: "添付ファイルをご確認ください。", b1: [3], b2: [1, 3] },
+  { cat: "biz", fq: 3, en: "Could you speak up a little?", jp: "もう少し大きな声でお願いできますか？", b1: [2], b2: [2, 3] },
+  { cat: "biz", fq: 3, en: "I'll forward the email to you.", jp: "そのメールを転送しますね。", b1: [1], b2: [1, 3] },
+  { cat: "biz", fq: 3, en: "When is the deadline?", jp: "締め切りはいつですか？", b1: [3], b2: [0, 3] },
+  { cat: "biz", fq: 3, en: "Sorry to interrupt.", jp: "お話し中にすみません。", b1: [2], b2: [0, 2] },
+  { cat: "biz", fq: 3, en: "Could you put it in writing?", jp: "書面でいただけますか？", b1: [5], b2: [2, 5] },
+  { cat: "biz", fq: 3, en: "I'm out of the office today.", jp: "本日は外出しております。", b1: [4], b2: [1, 4] },
+  { cat: "biz", fq: 3, en: "Let me introduce myself.", jp: "自己紹介させてください。", b1: [2], b2: [2, 3] },
+  { cat: "biz", fq: 3, en: "Nice to meet you.", jp: "はじめまして。", b1: [2], b2: [0, 2] },
+  { cat: "biz", fq: 3, en: "How can I help you?", jp: "どのようなご用件でしょうか？", b1: [3], b2: [1, 3] },
+  { cat: "biz", fq: 3, en: "I'll take care of it.", jp: "その件は私が対応します。", b1: [2], b2: [1, 2] },
+  { cat: "biz", fq: 3, en: "Could you check your schedule?", jp: "ご都合を確認していただけますか？", b1: [2], b2: [2, 4] },
+  { cat: "biz", fq: 3, en: "We appreciate your business.", jp: "お取引に感謝いたします。", b1: [1], b2: [1, 3] },
+  { cat: "biz", fq: 3, en: "Please let me know if you have any questions.", jp: "ご質問があればお知らせください。", b1: [3], b2: [1, 3, 8] },
+  { cat: "biz", fq: 3, en: "I look forward to hearing from you.", jp: "ご連絡をお待ちしております。", b1: [2], b2: [1, 2, 4] },
+  { cat: "biz", fq: 3, en: "Thank you for waiting.", jp: "お待たせいたしました。", b1: [3], b2: [2, 3] },
+  { cat: "biz", fq: 3, en: "I'll be there in ten minutes.", jp: "10分ほどで到着します。", b1: [2], b2: [2, 5] },
+  { cat: "biz", fq: 3, en: "Could you email me the details?", jp: "詳細をメールで送っていただけますか？", b1: [2], b2: [2, 5] },
+  { cat: "biz", fq: 3, en: "Let's get started.", jp: "では、始めましょう。", b1: [2], b2: [1, 2] },
+  { cat: "biz", fq: 3, en: "Do you have a minute?", jp: "少しお時間よろしいですか？", b1: [4], b2: [2, 4] },
+  { cat: "biz", fq: 2, en: "Let's move on to the next topic.", jp: "次の議題に移りましょう。", b1: [1], b2: [1, 2] },
+  { cat: "biz", fq: 2, en: "Could you give me more details?", jp: "詳細を教えていただけますか？", b1: [5], b2: [4, 5] },
+  { cat: "biz", fq: 2, en: "I'm afraid I can't make it.", jp: "あいにく都合がつきません。", b1: [1], b2: [1, 4] },
+  { cat: "biz", fq: 2, en: "We're running out of time.", jp: "時間がなくなってきました。", b1: [2], b2: [1, 2] },
+  { cat: "biz", fq: 2, en: "Let me share my screen.", jp: "画面を共有しますね。", b1: [2], b2: [2, 4] },
+  { cat: "biz", fq: 2, en: "That sounds good to me.", jp: "私はそれで良いと思います。", b1: [1], b2: [1, 2] },
+  { cat: "biz", fq: 2, en: "Could you say that again?", jp: "もう一度言っていただけますか？", b1: [4], b2: [2, 4] },
+  { cat: "biz", fq: 2, en: "I have a question about the schedule.", jp: "スケジュールについて質問があります。", b1: [3], b2: [3, 4] },
+  { cat: "biz", fq: 2, en: "I'd like to confirm the meeting time.", jp: "会議の時間を確認したいのですが。", b1: [3], b2: [3, 6] },
+  { cat: "biz", fq: 2, en: "Could we push back the deadline?", jp: "締め切りを延ばすことはできますか？", b1: [2], b2: [2, 3] },
+  { cat: "biz", fq: 2, en: "Let's go over the agenda.", jp: "議題を確認していきましょう。", b1: [2], b2: [1, 2] },
+  { cat: "biz", fq: 2, en: "I'll cc you on the email.", jp: "メールのCCに入れておきますね。", b1: [1], b2: [1, 5] },
+  { cat: "biz", fq: 2, en: "We're on a tight schedule.", jp: "スケジュールが厳しい状況です。", b1: [3], b2: [3, 4] },
+  { cat: "biz", fq: 2, en: "Could you break it down for me?", jp: "分かりやすく説明していただけますか？", b1: [2], b2: [2, 4] },
+  { cat: "biz", fq: 2, en: "Let's set up a follow-up meeting.", jp: "フォローアップ会議を設定しましょう。", b1: [4], b2: [1, 4] },
+  { cat: "biz", fq: 2, en: "I'm tied up all day.", jp: "今日は一日中手が離せません。", b1: [1], b2: [1, 2] },
+  { cat: "biz", fq: 2, en: "Can you make it to the meeting?", jp: "会議に出られそうですか？", b1: [2], b2: [2, 3] },
+  { cat: "biz", fq: 2, en: "The meeting has been pushed back.", jp: "会議は延期になりました。", b1: [4], b2: [4, 5] },
+  { cat: "biz", fq: 2, en: "Let me double-check that.", jp: "念のため確認させてください。", b1: [2], b2: [0, 2] },
+  { cat: "biz", fq: 2, en: "We need to cut costs.", jp: "コスト削減が必要です。", b1: [3], b2: [3, 4] },
+  { cat: "biz", fq: 2, en: "I'll walk you through the process.", jp: "手順をご説明します。", b1: [1], b2: [1, 3] },
+  { cat: "biz", fq: 2, en: "Could you clarify that point?", jp: "その点を明確にしていただけますか？", b1: [2], b2: [2, 4] },
+  { cat: "biz", fq: 2, en: "We're behind schedule.", jp: "スケジュールより遅れています。", b1: [1], b2: [1, 2] },
+  { cat: "biz", fq: 2, en: "Let's take a five-minute break.", jp: "5分休憩にしましょう。", b1: [4], b2: [3, 4] },
+  { cat: "biz", fq: 2, en: "That's beyond my authority.", jp: "それは私の権限を超えています。", b1: [3], b2: [1, 3] },
+  { cat: "biz", fq: 2, en: "I'll get it done by Friday.", jp: "金曜までに仕上げます。", b1: [3], b2: [1, 3] },
+  { cat: "biz", fq: 2, en: "Let's stay in touch.", jp: "引き続き連絡を取り合いましょう。", b1: [3], b2: [1, 3] },
+  { cat: "biz", fq: 2, en: "The numbers don't add up.", jp: "数字が合いません。", b1: [3], b2: [3, 4] },
+  { cat: "biz", fq: 2, en: "I'd like to hear your thoughts.", jp: "ご意見をお聞かせください。", b1: [5], b2: [3, 5] },
+  { cat: "biz", fq: 2, en: "It's not my call.", jp: "それは私が決められることではありません。", b1: [3], b2: [2, 3] },
+  { cat: "biz", fq: 1, en: "Let's touch base next week.", jp: "来週また状況を確認しましょう。", b1: [2], b2: [1, 2] },
+  { cat: "biz", fq: 1, en: "I'd like to follow up on my email.", jp: "先日のメールの件、確認させてください。", b1: [3], b2: [3, 4] },
+  { cat: "biz", fq: 1, en: "We need to think outside the box.", jp: "固定観念にとらわれず考える必要があります。", b1: [4], b2: [4, 6] },
+  { cat: "biz", fq: 1, en: "Let's get the ball rolling.", jp: "さっそく始めましょう。", b1: [3], b2: [3, 4] },
+  { cat: "biz", fq: 1, en: "I'll keep you posted.", jp: "進捗は随時お知らせします。", b1: [3], b2: [1, 3] },
+  { cat: "biz", fq: 1, en: "Can we circle back to this later?", jp: "この件は後ほど改めて話せますか？", b1: [2], b2: [2, 3] },
+  { cat: "biz", fq: 1, en: "It's a win-win situation.", jp: "お互いに利のある状況です。", b1: [2], b2: [2, 3] },
+  { cat: "biz", fq: 1, en: "Let's wrap it up.", jp: "そろそろ締めましょう。", b1: [1], b2: [1, 3] },
+  { cat: "biz", fq: 1, en: "Let's not reinvent the wheel.", jp: "一からやり直す必要はありません。", b1: [4], b2: [2, 4] },
+  { cat: "biz", fq: 1, en: "We're comparing apples to oranges.", jp: "それは比較の対象が違いますよ。", b1: [2], b2: [2, 4] },
+  { cat: "biz", fq: 1, en: "Let's take this offline.", jp: "この件は会議とは別に話しましょう。", b1: [3], b2: [1, 3] },
+  { cat: "biz", fq: 1, en: "It's a ballpark figure.", jp: "あくまで概算の数字です。", b1: [2], b2: [2, 3] },
+  { cat: "biz", fq: 1, en: "We need more bandwidth for this project.", jp: "このプロジェクトには余力が足りません。", b1: [3], b2: [2, 3] },
+  { cat: "biz", fq: 1, en: "Let's touch on the budget briefly.", jp: "予算について少しだけ触れておきましょう。", b1: [1], b2: [1, 2] },
+  { cat: "biz", fq: 1, en: "That's a game changer.", jp: "それは状況を一変させますね。", b1: [3], b2: [2, 3] },
+  { cat: "biz", fq: 1, en: "We should think long term.", jp: "長期的に考えるべきです。", b1: [4], b2: [3, 4] },
+  { cat: "biz", fq: 1, en: "Let's align on the goals.", jp: "目標のすり合わせをしましょう。", b1: [1], b2: [1, 4] },
+  { cat: "biz", fq: 1, en: "I'll loop you in.", jp: "あなたにも共有しますね。", b1: [1], b2: [1, 3] },
+  { cat: "biz", fq: 1, en: "It's on my radar.", jp: "その件は把握しています。", b1: [3], b2: [1, 3] },
+  { cat: "biz", fq: 1, en: "Let's not put all our eggs in one basket.", jp: "リスクは分散させましょう。", b1: [8], b2: [5, 8] },
+  { cat: "biz", fq: 1, en: "We hit the ground running.", jp: "すぐに全力で走り出せました。", b1: [3], b2: [3, 4] },
+  { cat: "biz", fq: 1, en: "That's low-hanging fruit.", jp: "それはすぐ成果が出る案件ですね。", b1: [2], b2: [1, 2] },
+  { cat: "biz", fq: 1, en: "Let's move the needle.", jp: "目に見える成果を出しましょう。", b1: [3], b2: [1, 3] },
+  { cat: "biz", fq: 1, en: "Keep me in the loop.", jp: "進捗は私にも共有してください。", b1: [4], b2: [2, 4] },
+  { cat: "biz", fq: 1, en: "It's a long shot.", jp: "望みは薄いですが。", b1: [3], b2: [2, 3] },
+  { cat: "biz", fq: 1, en: "We're back to square one.", jp: "振り出しに戻りましたね。", b1: [3], b2: [3, 4] },
+  { cat: "biz", fq: 1, en: "Let's cut to the chase.", jp: "単刀直入にいきましょう。", b1: [4], b2: [1, 4] },
+  { cat: "biz", fq: 1, en: "The project is on hold.", jp: "プロジェクトは保留中です。", b1: [4], b2: [3, 4] },
+  { cat: "biz", fq: 1, en: "Time is of the essence.", jp: "時間が何より重要です。", b1: [4], b2: [0, 4] },
+  { cat: "biz", fq: 1, en: "He threw me under the bus.", jp: "彼に責任を押し付けられたんです。", b1: [5], b2: [3, 5] },
+];
+
+
+const CAT_LABEL={daily:"日常会話",biz:"ビジネス会話"};
+const FQ_LABEL={3:"★★★",2:"★★",1:"★"};
+const FQ_NOTE={3:"超頻出：毎日のように使われる定番",2:"頻出：会話でよく登場",1:"中頻出：場面が合えば必ず出る"};
+
+const norm=s=>(s||"").toLowerCase().replace(/[\u2019\u2018]/g,"'").replace(/[^a-z' ]/g," ").replace(/\s+/g," ").trim();
+const toks=en=>en.split(" ");
+const splitTok=t=>{const m=t.match(/^(.*?)([.,!?]*)$/);return{core:m[1],tail:m[2]};};
+const cleanEn=en=>en.replace(/[.?!]+$/,"");
+const ppUrl=en=>"https://www.playphrase.me/#/search?q="+encodeURIComponent(cleanEn(en));
+const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;};
+const esc=s=>s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;").replace(/'/g,"&#39;");
+
+// ---------- YouGlish（ウィジェットは1個を使い回す） ----------
+let ygWidget=null, ygLoading=null, currentPlayerFrame=null;
+const ygHolder=document.createElement("div"); ygHolder.id="yg-holder";
+function loadYG(){
+  if(window.YG) return Promise.resolve();
+  if(ygLoading) return ygLoading;
+  ygLoading=new Promise((res,rej)=>{
+    window.onYouglishAPIReady=()=>res();
+    const s=document.createElement("script");
+    s.src="https://youglish.com/public/emb/widget.js"; s.async=true;
+    s.onerror=()=>rej(new Error("blocked"));
+    document.head.appendChild(s);
+    setTimeout(()=>window.YG?res():rej(new Error("timeout")),9000);
+  });
+  return ygLoading;
+}
+function setStatus(msg){ if(currentPlayerFrame){const el=currentPlayerFrame.querySelector(".status"); if(el){el.textContent=msg||""; el.style.display=msg?"block":"none";}} }
+async function playInFrame(frame,en){
+  currentPlayerFrame=frame;
+  frame.querySelector(".idle").style.display="none";
+  const player=frame.querySelector(".player"); player.style.display="block";
+  frame.querySelector(".yg-slot").appendChild(ygHolder);
+  setStatus("実例動画を読み込み中…");
+  try{
+    await loadYG();
+    if(!ygWidget){
+      ygWidget=new YG.Widget("yg-holder",{
+        width:Math.min(400,window.innerWidth-64),
+        components:8,
+        events:{
+          onFetchDone:e=>setStatus(e&&e.totalResult===0?"実例が見つかりませんでした":""),
+          onError:()=>setStatus("読み込みエラー（本日の再生上限の可能性）")
+        }
+      });
+    }
+    ygWidget.fetch(cleanEn(en),"english");
+    setTimeout(()=>{const el=currentPlayerFrame&&currentPlayerFrame.querySelector(".status");if(el&&el.textContent==="実例動画を読み込み中…")setStatus("");},6000);
+  }catch(e){ setStatus("この環境では埋め込み再生できません"); }
+}
+function closePlayer(frame){
+  try{ygWidget&&ygWidget.pause&&ygWidget.pause();}catch(e){}
+  frame.querySelector(".player").style.display="none";
+  frame.querySelector(".idle").style.display="flex";
+}
+
+// 金縁スクリーンを生成
+function buildFrame(en,{playable=true,idleHTML=""}={}){
+  const f=document.createElement("div"); f.className="frame";
+  f.innerHTML=
+    '<div class="bar"></div>'+
+    '<div class="idle">'+idleHTML+
+      (playable?'<button class="playbtn">▶ この枠内で実例を再生（YouGlish）</button>'+
+      '<a class="pplink" target="_blank" rel="noopener" href="'+ppUrl(en)+'">🎬 PlayPhraseで映画の実例を見る ↗</a>':"")+
+    '</div>'+
+    '<div class="player">'+
+      '<p class="status"></p><div class="yg-slot"></div>'+
+      '<p class="credit">Powered by YouGlish.com</p>'+
+      '<div class="pfoot"><a class="pplink" target="_blank" rel="noopener" href="'+ppUrl(en)+'">🎬 PlayPhraseで見る ↗</a>'+
+      '<button class="xbtn">✕ 閉じる</button></div>'+
+    '</div>'+
+    '<div class="bar"></div>';
+  const pb=f.querySelector(".playbtn"); if(pb)pb.onclick=()=>playInFrame(f,en);
+  f.querySelector(".xbtn").onclick=()=>closePlayer(f);
+  return f;
+}
+
+// ---------- 状態 ----------
+const S={
+  tab:"learn",
+  learn:{cat:"daily",fq:3,i:0,showJp:false},
+  test:{stage:"setup",cat:"daily",fq:3,mode:"b1",qs:[],qi:0,inputs:{},full:"",checked:false,score:0}
+};
+const main=document.getElementById("main");
+const listOf=(cat,fq)=>PHRASES.filter(p=>p.cat===cat&&p.fq===fq);
+
+function chipRow(items,active,onPick){
+  const d=document.createElement("div"); d.className="row";
+  items.forEach(([val,label])=>{
+    const b=document.createElement("button");
+    b.className="chip"+(String(active)===String(val)?" on":""); b.textContent=label;
+    b.onclick=()=>onPick(val); d.appendChild(b);
+  });
+  return d;
+}
+const modeLabel=m=>m==="b1"?"穴あき（1語）":m==="b2"?"穴あき（複数）":"全文英作";
+
+// ---------- フレーズ学習 ----------
+function renderLearn(){
+  const L=S.learn, list=listOf(L.cat,L.fq), p=list[L.i%list.length];
+  main.innerHTML=""; const col=document.createElement("div"); col.className="col";
+
+  col.appendChild(chipRow([["daily",CAT_LABEL.daily],["biz",CAT_LABEL.biz]],L.cat,v=>{L.cat=v;L.i=0;L.showJp=false;renderLearn();}));
+  col.appendChild(chipRow([[3,"★★★"],[2,"★★"],[1,"★"]],L.fq,v=>{L.fq=Number(v);L.i=0;L.showJp=false;renderLearn();}));
+
+  col.appendChild(buildFrame(p.en,{idleHTML:'<p class="subtitle">'+esc(p.en)+'</p>'}));
+
+  const jp=document.createElement("button");
+  jp.className="jpbtn"+(L.showJp?" show":"");
+  jp.textContent=L.showJp?p.jp:"タップして日本語訳を表示";
+  jp.onclick=()=>{L.showJp=!L.showJp;renderLearn();};
+  col.appendChild(jp);
+
+  const nav=document.createElement("div"); nav.className="nav-row";
+  const prev=document.createElement("button"); prev.className="btn sm"; prev.textContent="← 前へ";
+  prev.onclick=()=>{L.i=(L.i-1+list.length)%list.length;L.showJp=false;renderLearn();};
+  const cnt=document.createElement("span"); cnt.className="counter"; cnt.textContent=((L.i%list.length)+1)+" / "+list.length;
+  const nxt=document.createElement("button"); nxt.className="btn sm"; nxt.textContent="次へ →";
+  nxt.onclick=()=>{L.i=(L.i+1)%list.length;L.showJp=false;renderLearn();};
+  nav.append(prev,cnt,nxt); col.appendChild(nav);
+
+  const note=document.createElement("p"); note.className="note";
+  note.textContent=CAT_LABEL[L.cat]+"・"+FQ_NOTE[L.fq];
+  col.appendChild(note);
+  main.appendChild(col);
+}
+
+// ---------- テスト ----------
+function renderTest(){
+  const T=S.test;
+  if(T.stage==="setup")return renderSetup();
+  if(T.stage==="result")return renderResult();
+  renderQuiz();
+}
+function card(label,inner){
+  const c=document.createElement("div"); c.className="card";
+  c.innerHTML='<p class="slabel">'+label+'</p>'; c.appendChild(inner); return c;
+}
+function renderSetup(){
+  const T=S.test; main.innerHTML="";
+  const col=document.createElement("div"); col.className="col"; col.style.gap="20px";
+  col.appendChild(card("CATEGORY ─ 会話ジャンル",chipRow([["daily",CAT_LABEL.daily],["biz",CAT_LABEL.biz]],T.cat,v=>{T.cat=v;renderSetup();})));
+  const fqInner=document.createElement("div");
+  fqInner.appendChild(chipRow([[3,"★★★"],[2,"★★"],[1,"★"]],T.fq,v=>{T.fq=Number(v);renderSetup();}));
+  const n=document.createElement("p"); n.className="note"; n.style.textAlign="left"; n.style.marginTop="10px"; n.textContent=FQ_NOTE[T.fq];
+  fqInner.appendChild(n);
+  col.appendChild(card("FREQUENCY ─ 頻出レベル",fqInner));
+  col.appendChild(card("FORMAT ─ 出題形式",chipRow([["b1","穴あき（1語）"],["b2","穴あき（複数）"],["full","全文英作"]],T.mode,v=>{T.mode=v;renderSetup();})));
+  const go=document.createElement("button"); go.className="btn gold"; go.textContent="テスト開始（全10問）";
+  go.onclick=()=>{T.qs=shuffle(listOf(T.cat,T.fq)).slice(0,10);T.qi=0;T.score=0;T.inputs={};T.full="";T.checked=false;T.stage="quiz";renderQuiz();};
+  col.appendChild(go);
+  main.appendChild(col);
+}
+function judgeQuiz(){
+  const T=S.test,q=T.qs[T.qi];
+  if(T.mode==="full")return norm(T.full)===norm(q.en);
+  const bl=T.mode==="b1"?q.b1:q.b2, tt=toks(q.en);
+  return bl.every(bi=>norm(T.inputs[bi])===norm(splitTok(tt[bi]).core));
+}
+function renderQuiz(){
+  const T=S.test,q=T.qs[T.qi];
+  const bl=T.mode==="b1"?q.b1:q.b2, tt=toks(q.en);
+  main.innerHTML=""; const col=document.createElement("div"); col.className="col";
+
+  const head=document.createElement("div"); head.className="quiz-head";
+  head.innerHTML="<span>"+CAT_LABEL[T.cat]+" "+FQ_LABEL[T.fq]+"・"+modeLabel(T.mode)+"</span><span class='r'>"+(T.qi+1)+" / "+T.qs.length+"　正解 "+T.score+"</span>";
+  col.appendChild(head);
+
+  const jpc=document.createElement("div"); jpc.className="card";
+  jpc.innerHTML='<p class="slabel">日本語 → 英語</p><p style="color:var(--text);font-size:17px;margin:0;font-weight:700">'+esc(q.jp)+'</p>';
+  col.appendChild(jpc);
+
+  let idleHTML="";
+  if(T.mode==="full"){
+    idleHTML='<p class="subtitle" style="font-size:16px">'+(T.checked?esc(q.en):"・・・")+'</p>';
+  }else{
+    idleHTML='<p class="blankline">'+tt.map((t,idx)=>{
+      const {core,tail}=splitTok(t);
+      if(!bl.includes(idx))return '<span class="subword">'+esc(t)+' </span>';
+      const v=T.inputs[idx]||"";
+      const cls=T.checked?(norm(v)===norm(core)?"blank ok":"blank ng"):"blank";
+      return '<input class="'+cls+'" data-idx="'+idx+'" value="'+esc(v)+'" '+(T.checked?"disabled":"")+
+        ' autocapitalize="off" autocorrect="off" style="width:'+(Math.max(core.length,3)+1)+'ch">'+
+        '<span class="subword">'+esc(tail)+' </span>';
+    }).join("")+'</p>';
+  }
+  const frame=buildFrame(q.en,{playable:T.checked,idleHTML});
+  frame.querySelectorAll("input.blank").forEach(inp=>{
+    inp.addEventListener("input",e=>{T.inputs[Number(e.target.dataset.idx)]=e.target.value;});
+  });
+  col.appendChild(frame);
+
+  if(T.mode==="full"&&!T.checked){
+    const fi=document.createElement("input"); fi.className="fullinput"; fi.placeholder="英文を入力";
+    fi.value=T.full; fi.autocapitalize="off"; fi.setAttribute("autocorrect","off");
+    fi.addEventListener("input",e=>{T.full=e.target.value;});
+    col.appendChild(fi);
+  }
+
+  if(T.checked){
+    const ok=judgeQuiz();
+    const j=document.createElement("div"); j.className="judge"+(ok?"":" bad");
+    j.innerHTML='<p class="head" style="color:var(--'+(ok?"ok":"ng")+')">'+(ok?"○ 正解！":"× 不正解")+'</p>'+
+      '<p class="ans">正解： '+esc(q.en)+'<span class="tip">↑ 上の枠の「▶」で実例動画を再生できます</span></p>';
+    col.appendChild(j);
+  }
+
+  const act=document.createElement("button"); act.className="btn gold";
+  if(!T.checked){
+    act.textContent="答え合わせ";
+    act.onclick=()=>{T.checked=true; if(judgeQuiz())T.score++; renderQuiz();};
+  }else{
+    act.textContent=(T.qi+1>=T.qs.length)?"結果を見る":"次の問題 →";
+    act.onclick=()=>{
+      if(T.qi+1>=T.qs.length){T.stage="result";renderResult();return;}
+      T.qi++;T.inputs={};T.full="";T.checked=false;renderQuiz();
+    };
+  }
+  col.appendChild(act);
+
+  const quit=document.createElement("button"); quit.className="btn"; quit.textContent="テストをやめる";
+  quit.onclick=()=>{T.stage="setup";renderSetup();};
+  col.appendChild(quit);
+  main.appendChild(col);
+}
+function renderResult(){
+  const T=S.test; main.innerHTML="";
+  const col=document.createElement("div"); col.className="col"; col.style.textAlign="center";
+  const sc=document.createElement("div"); sc.className="score-big";
+  sc.innerHTML='<p class="num">'+T.score+' <span style="font-size:16px;color:var(--dim)">/ '+T.qs.length+'</span></p><p class="lbl">正解</p>';
+  col.appendChild(sc);
+  const n=document.createElement("p"); n.className="note";
+  n.textContent=CAT_LABEL[T.cat]+" "+FQ_LABEL[T.fq]+"・"+modeLabel(T.mode);
+  col.appendChild(n);
+  const again=document.createElement("button"); again.className="btn gold"; again.textContent="もう一度（同じ設定）";
+  again.onclick=()=>{T.qs=shuffle(listOf(T.cat,T.fq)).slice(0,10);T.qi=0;T.score=0;T.inputs={};T.full="";T.checked=false;T.stage="quiz";renderQuiz();};
+  col.appendChild(again);
+  const back=document.createElement("button"); back.className="btn"; back.textContent="設定に戻る";
+  back.onclick=()=>{T.stage="setup";renderSetup();};
+  col.appendChild(back);
+  main.appendChild(col);
+}
+
+// ---------- タブ ----------
+const tabL=document.getElementById("tab-learn"), tabT=document.getElementById("tab-test");
+function setTab(t){
+  S.tab=t;
+  tabL.classList.toggle("on",t==="learn");
+  tabT.classList.toggle("on",t==="test");
+  t==="learn"?renderLearn():renderTest();
+}
+tabL.onclick=()=>setTab("learn");
+tabT.onclick=()=>setTab("test");
+renderLearn();
+
+// ---------- PWA ----------
+if("serviceWorker" in navigator){
+  window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));
+}
+</script>
+</body>
+</html>

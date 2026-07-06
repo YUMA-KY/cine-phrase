@@ -1,0 +1,26 @@
+{
+  "name": "CINE PHRASE - 映画のセリフで学ぶ英会話",
+  "short_name": "CINE PHRASE",
+  "description": "映画のセリフ（実例動画）で学ぶ英会話アプリ",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#070D1F",
+  "theme_color": "#070D1F",
+  "lang": "ja",
+  "icons": [
+    {
+      "src": "./icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "./icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
